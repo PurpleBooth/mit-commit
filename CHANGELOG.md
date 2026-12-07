@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v3.4.5 - 2026-12-07
+#### Bug Fixes
+- (**ci**) sign the crate as crates.io serves it - (2f62f8b) - billie.codes
+
+- - -
+
 ## v3.4.4 - 2026-12-07
 #### Bug Fixes
 - (**ci**) download cosign from its release instead of using cosign-installer - (9c0673c) - billie.codes
