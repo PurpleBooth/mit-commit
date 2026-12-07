@@ -34,3 +34,16 @@ assert_eq!(
 ```
 
 Read more at [Docs.rs](https://docs.rs/mit-commit/) or visit the [GitHub repository](https://github.com/PurpleBooth/mit-commit)
+
+## Verifying a release
+
+Every [release](https://github.com/PurpleBooth/mit-commit/releases) carries a Sigstore bundle for the `.crate` file that crates.io serves, signed with a key whose public half is published next to it as `cosign.pub`. With [cosign](https://github.com/sigstore/cosign) installed, set `version` to the release you want to check and run:
+
+```sh
+version=<version>
+crate="mit_commit-$version.crate"
+base="https://github.com/PurpleBooth/mit-commit/releases/download/v$version"
+curl -sSfL -o "$crate" "https://crates.io/api/v1/crates/mit-commit/$version/download"
+curl -sSfL -O "$base/$crate.sigstore.json" -O "$base/cosign.pub"
+cosign verify-blob --bundle "$crate.sigstore.json" --key cosign.pub "$crate"
+```
