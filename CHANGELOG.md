@@ -2,6 +2,25 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v3.4.1 - 2026-12-07
+#### Bug Fixes
+- (**ci**) install cargo-edit and cocogitto without cargo-binstall - (16950ca) - billie.codes
+- (**ci**) pin cargo-binstall to a release that reads edition 2024 manifests - (748482f) - billie.codes
+- (**ci**) run cargo binstall outside the checkout - (20501cb) - billie.codes
+- (**ci**) replace cargo-binstall cocogitto with precompiled binary action - (6bad7b3) - Hermes Agent
+- (**ci**) optimize workflow to run under 10-minute timeout - (dff385e) - Hermes Agent
+#### Build system
+- (**deps**) update criterion to v0.8 - (b754702) - billie.codes
+- add a release-max profile for optimised builds - (2159a6d) - Billie Thompson
+#### Continuous Integration
+- replace the Forgejo workflows with GitHub Actions - (04ce52a) - billie.codes
+#### Refactoring
+- use map_or_default to satisfy clippy pedantic - (9e6aa97) - billie.codes
+#### Miscellaneous Chores
+- point the repository links at GitHub - (f512d57) - billie.codes
+
+- - -
+
 ## v3.4.0 - 2026-07-17
 #### Features
 - support '#' separator trailers like 'Fix #42' - (d247506) - Billie Thompson
