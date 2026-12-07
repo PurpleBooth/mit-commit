@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v3.4.4 - 2026-12-07
+#### Bug Fixes
+- (**ci**) download cosign from its release instead of using cosign-installer - (9c0673c) - billie.codes
+
+- - -
+
 ## v3.4.3 - 2026-12-07
 #### Bug Fixes
 - (**ci**) install cosign with cosign-installer v4 - (133a8e3) - billie.codes
