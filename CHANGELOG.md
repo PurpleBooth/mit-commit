@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v3.4.2 - 2026-12-07
+#### Bug Fixes
+- (**ci**) write the crate signature as a Sigstore bundle and attach it - (55350c3) - billie.codes
+
+- - -
+
 ## v3.4.1 - 2026-12-07
 #### Bug Fixes
 - (**ci**) install cargo-edit and cocogitto without cargo-binstall - (16950ca) - billie.codes
