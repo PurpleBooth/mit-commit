@@ -8,7 +8,7 @@ description = "For building commit linters. This makes it easy."
 categories = [ "parser-implementations", "parsing", "text-editors" ]
 keywords = [ "git", "git-hooks" ]
 readme = "README.md"
-repository = "https://codeberg.org/PurpleBooth/mit-commit"
+repository = "https://github.com/PurpleBooth/mit-commit"
 
 [dependencies]
 indoc = "2"
