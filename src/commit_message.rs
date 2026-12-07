@@ -86,9 +86,8 @@ impl<'a> CommitMessage<'a> {
             .collect::<Vec<String>>()
             .join("\n");
 
-        let scissors: String = scissors
-            .map(|contents| format!("\n{}", String::from(contents)))
-            .unwrap_or_default();
+        let scissors: String =
+            scissors.map_or_default(|contents| format!("\n{}", String::from(contents)));
 
         Self::from(format!("{body}{scissors}"))
     }
