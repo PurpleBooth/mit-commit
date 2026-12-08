@@ -5,7 +5,6 @@ scopes:
   - justfile
   - deps
   - deploy
-  - Mergify
   - Actions
   - Homebrew
   - FastConventional
