@@ -29,7 +29,7 @@ strip = "symbols"
 
 [dev-dependencies]
 # Only used in doc tests
-indoc = "2"
+indoc = "=2.0.9"
 criterion = "=0.8.2"
 quickcheck = "=1.1.0"
 quickcheck_macros = "=1.2.0"
