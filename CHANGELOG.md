@@ -2,6 +2,22 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v3.4.8 - 2026-12-21
+#### Bug Fixes
+- keep leading comments when replacing the subject - (29a95fb) - billie.codes
+#### Continuous Integration
+- remove the dead Mergify configuration - (29e9b58) - billie.codes
+#### Miscellaneous Chores
+- (**deps**) update cocogitto/cocogitto-action action to v4 (#151) - (c341982) - billie.codes
+- (**deps**) update cocogitto/cocogitto-action action to v3.11.0 (#148) - (69b3275) - billie.codes
+- (**deps**) update aquasecurity/trivy-action action to v0.36.0 (#147) - (ad0e714) - billie.codes
+- (**deps**) update actions/cache action to v6 (#149) - (c741c29) - billie.codes
+- (**deps**) update actions/checkout action to v7 (#150) - (818fffe) - renovate[bot], *renovate[bot]*
+- (**deps**) update dtolnay/rust-toolchain digest to d915a31 (#152) - (bb8380b) - renovate[bot], *renovate[bot]*
+- (**deps**) pin dependencies (#143) - (c2c79d8) - renovate[bot], *renovate[bot]*
+
+- - -
+
 ## v3.4.7 - 2026-12-08
 #### Bug Fixes
 - (**ci**) refuse to release or publish without a signing key - (29846c4) - billie.codes
