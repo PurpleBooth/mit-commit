@@ -818,14 +818,51 @@ impl<'a> CommitMessage<'a> {
     ///     Subject::from("Subject")
     /// );
     /// ```
+    ///
+    /// Comments are left untouched, even when the message starts with them
+    /// (as git commit templates usually do):
+    ///
+    /// ```
+    /// use indoc::indoc;
+    /// use mit_commit::{CommitMessage, Subject};
+    /// use regex::Regex;
+    ///
+    /// let commit = CommitMessage::from(indoc!(
+    ///     "
+    ///     ; a comment from the template
+    ///     Example Commit Message
+    ///     "
+    /// ));
+    ///
+    /// let commit = commit.with_subject("Subject".into());
+    ///
+    /// assert_eq!(
+    ///     commit.get_subject(),
+    ///     Subject::from("Subject")
+    /// );
+    /// let message: String = commit.into();
+    /// assert_eq!(
+    ///     message,
+    ///     indoc!(
+    ///         "
+    ///         ; a comment from the template
+    ///         Subject
+    ///         "
+    ///     )
+    /// );
+    /// ```
     #[must_use]
     pub fn with_subject(self, subject: Subject<'a>) -> Self {
         let mut ast = self.ast;
 
-        if !ast.is_empty() {
-            ast.remove(0);
+        // Replace the first body fragment wherever it sits. Leading comments
+        // are common in git commit templates and must survive untouched;
+        // get_subject() already treats the first body as the subject, so
+        // replacement has to target the same fragment, not ast[0].
+        match ast.iter().position(|f| matches!(f, Fragment::Body(_))) {
+            Some(i) => ast[i] = Body::from(subject.to_string()).into(),
+            None => ast.push(Body::from(subject.to_string()).into()),
         }
-        ast.insert(0, Body::from(subject.to_string()).into());
 
         let comments = Comments::from(ast.clone());
         let bodies = Bodies::from(ast.clone());
@@ -1748,7 +1785,8 @@ mod tests {
 
     #[test]
     fn test_with_subject_recomputes_derived_fields_from_new_ast() {
-        // A message where the first fragment is a comment, not a body
+        // A message where the first fragment is a comment, not a body:
+        // the comment must survive, and the body after it becomes the subject
         let commit = CommitMessage::from("# Comment\nOriginal Subject");
 
         // The original string contains the comment
@@ -1760,26 +1798,28 @@ mod tests {
         // The new subject should be correct
         assert_eq!(updated.get_subject(), Subject::from("New Subject"));
 
-        // The string representation should not contain the old comment
+        // The comment should still be present, and the old subject replaced
         let as_string: String = updated.clone().into();
         assert!(
-            !as_string.contains("# Comment"),
-            "Old comment should not appear in string representation: {as_string}"
+            as_string.contains("# Comment"),
+            "Comment should survive with_subject: {as_string}"
+        );
+        assert!(
+            !as_string.contains("Original Subject"),
+            "Old subject should be replaced, got: {as_string}"
         );
 
         // Verify that get_comments() returns fresh data recomputed from the new AST,
         // not stale data carried over from the old commit message
         assert!(
-            updated.get_comments().iter().next().is_none(),
-            "Comments should be recomputed from new AST, but got stale data: {:?}",
-            updated.get_comments().iter().collect::<Vec<_>>()
+            updated.get_comments().iter().next().is_some(),
+            "Comments should be recomputed from the new AST, still containing the comment"
         );
 
         // Verify that get_bodies() returns fresh data recomputed from the new AST.
-        // After replacing the comment with a subject body, the old subject body
-        // should now appear in bodies.
+        // The old subject body is replaced, so it must not appear in bodies.
         assert!(
-            updated
+            !updated
                 .get_body()
                 .into_iter()
                 .any(|b| b.to_string() == "Original Subject"),

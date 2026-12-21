@@ -11,7 +11,6 @@ readme = "README.md"
 repository = "https://github.com/PurpleBooth/mit-commit"
 
 [dependencies]
-indoc = "2"
 thiserror = "2"
 regex = "1"
 miette = "7"
@@ -29,6 +28,8 @@ strip = "symbols"
 
 
 [dev-dependencies]
+# Only used in doc tests
+indoc = "2"
 criterion = "=0.8.2"
 quickcheck = "=1.1.0"
 quickcheck_macros = "=1.2.0"
